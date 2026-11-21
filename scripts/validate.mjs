@@ -49,7 +49,7 @@ function checkChallenges(payload, { stages, cars, weather }, add, text) {
     if (!stages.has(item?.stage)) add(`${label}: unknown stage "${item?.stage}".`);
     if (!cars.has(item?.car)) add(`${label}: unknown car "${item?.car}".`);
     if (!weather.has(item?.weather)) add(`${label}: unknown weather "${item?.weather}".`);
-    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(String(item?.startTime))) add(`${label}: startTime must be "HH:MM".`);
+    if (!TIME_PATTERN.test(String(item?.startTime))) add(`${label}: startTime must be "HH:MM".`);
     if (item?.type === "time") {
       const marks = [item.gold, item.silver, item.bronze];
       if (!marks.every((mark) => Number.isInteger(mark) && mark > 0) || !(item.gold <= item.silver && item.silver <= item.bronze)) add(`${label}: gold, silver and bronze must be increasing whole seconds.`);
@@ -60,6 +60,112 @@ function checkChallenges(payload, { stages, cars, weather }, add, text) {
     }
   }
   for (const id of groups.keys()) if (!used.has(id)) add(`Challenge group ${id}: no challenge.`);
+}
+
+// Optional lists of the game's settings: the service parks a Rally Weekend can hold, the game's Rally Weekend calendars
+// (which need the service parks), and the options of a race event with their values. Their ids are the game's own,
+// like the challenges'.
+const WEEK_DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
+const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
+const OPTION_TYPES = ["choice", "switch", "number", "time"];
+const PROPERTY_PATTERN = /^[A-Za-z][A-Za-z0-9]*(\.[A-Za-z][A-Za-z0-9]*)+$/;
+
+function checkSettings(payload, { locations, tracks, stages, weather }, add, text) {
+  const named = (item, label) => {
+    if (!text(item?.name)) add(`${label}: missing name.`);
+    if (item?.labels !== undefined) {
+      const entries = item.labels && typeof item.labels === "object" && !Array.isArray(item.labels) ? Object.entries(item.labels) : [];
+      if (entries.length === 0) add(`${label}: labels must hold at least one language.`);
+      for (const [language, value] of entries) {
+        if (!LANGUAGES.includes(language)) add(`${label}: unknown label language "${language}".`);
+        else if (!text(value)) add(`${label}: empty ${language} label.`);
+        else if (value === item.name) add(`${label}: the ${language} label is the same as name, leave it out.`);
+      }
+    }
+  };
+  const list = (key, kind, check) => {
+    if (payload[key] === undefined) return;
+    if (!Array.isArray(payload[key]) || payload[key].length === 0) {
+      add(`The list ${key} is empty or not a list.`);
+      return;
+    }
+    const ids = new Set();
+    for (const item of payload[key]) {
+      const label = `${kind} ${item?.id}`;
+      if (!CHALLENGE_ID_PATTERN.test(String(item?.id))) add(`${kind} "${item?.id}": invalid id.`);
+      else if (ids.has(item.id)) add(`${label}: duplicate id.`);
+      else ids.add(item.id);
+      named(item, label);
+      check(item, label);
+    }
+  };
+  list("serviceZones", "Service zone", (zone, label) => {
+    if (!Number.isInteger(zone.minutes) || zone.minutes <= 0) add(`${label}: minutes must be a positive whole number.`);
+  });
+  const zones = new Set((Array.isArray(payload.serviceZones) ? payload.serviceZones : []).map((zone) => zone?.id));
+  if (payload.rallyCalendars !== undefined && payload.serviceZones === undefined) add("rallyCalendars needs serviceZones.");
+  if (payload.rallyWeekend !== undefined) {
+    const rules = payload.rallyWeekend;
+    if (!rules || typeof rules !== "object" || Array.isArray(rules)) add("rallyWeekend must be an object.");
+    else {
+      for (const field of ["retirePenaltySeconds", "disqualifyPenaltySeconds"]) {
+        if (!Number.isInteger(rules[field]) || rules[field] < 0) add(`rallyWeekend: ${field} must be a whole number of seconds, 0 or more.`);
+      }
+      for (const field of Object.keys(rules)) if (!["retirePenaltySeconds", "disqualifyPenaltySeconds"].includes(field)) add(`rallyWeekend: unknown field "${field}".`);
+    }
+  }
+  list("rallyCalendars", "Rally calendar", (calendar, label) => {
+    if (!locations.has(calendar.location)) add(`${label}: unknown location "${calendar.location}".`);
+    const days = Array.isArray(calendar.days) ? calendar.days : [];
+    if (days.length === 0) add(`${label}: days must be a non-empty list.`);
+    days.forEach((day, index) => {
+      const dayLabel = `${label}, day ${index + 1}`;
+      if (!WEEK_DAYS.includes(day?.weekDay)) add(`${dayLabel}: weekDay must be one of ${WEEK_DAYS.join(", ")}.`);
+      const runs = Array.isArray(day?.stages) ? day.stages : [];
+      if (runs.length === 0) add(`${dayLabel}: stages must be a non-empty list.`);
+      else if (runs[0]?.serviceZone === undefined) add(`${dayLabel}: a day starts with a service park.`);
+      let previous = "";
+      for (const run of runs) {
+        const stage = stages.get(run?.stage);
+        if (!stage) add(`${dayLabel}: unknown stage "${run?.stage}".`);
+        else if (tracks.get(stage.track)?.location !== calendar.location) add(`${dayLabel}: stage ${run.stage} is not in ${calendar.location}.`);
+        if (run?.serviceZone !== undefined && !zones.has(run.serviceZone)) add(`${dayLabel}: unknown serviceZone "${run.serviceZone}".`);
+        if (!TIME_PATTERN.test(String(run?.startTime))) add(`${dayLabel}: startTime must be "HH:MM".`);
+        else if (run.startTime < previous) add(`${dayLabel}: start times must not go back in time.`);
+        else previous = run.startTime;
+      }
+    });
+  });
+  list("options", "Option", (option, label) => {
+    if (!PROPERTY_PATTERN.test(String(option.property))) add(`${label}: property must be a dotted path, like "AIOptions.Skill".`);
+    if (!OPTION_TYPES.includes(option.type)) add(`${label}: unknown type "${option.type}" (${OPTION_TYPES.join(", ")}).`);
+    const hasValues = option.type === "choice" || option.type === "switch";
+    if (!hasValues) {
+      if (option.values !== undefined) add(`${label}: only a choice or a switch has values.`);
+      for (const field of ["min", "max", "step"]) {
+        if (option[field] !== undefined && (option.type !== "number" || typeof option[field] !== "number")) add(`${label}: ${field} is a number, for a number option.`);
+      }
+      if (typeof option.min === "number" && typeof option.max === "number" && option.min > option.max) add(`${label}: min is above max.`);
+      if (typeof option.step === "number" && option.step <= 0) add(`${label}: step must be positive.`);
+      return;
+    }
+    const values = Array.isArray(option.values) ? option.values : [];
+    if (values.length < 2) add(`${label}: a ${option.type} has at least two values.`);
+    const numbers = new Set();
+    const names = new Set();
+    for (const value of values) {
+      const valueLabel = `${label}, value ${value?.id}`;
+      if (!Number.isInteger(value?.value) || value.value < 0) add(`${valueLabel}: value must be a whole number, 0 or more.`);
+      else if (numbers.has(value.value)) add(`${valueLabel}: value ${value.value} is already taken.`);
+      else numbers.add(value.value);
+      if (!CHALLENGE_ID_PATTERN.test(String(value?.id))) add(`${valueLabel}: invalid id.`);
+      else if (names.has(value.id)) add(`${valueLabel}: duplicate id.`);
+      else names.add(value.id);
+      named(value, valueLabel);
+      if (value?.weather !== undefined && !weather.has(value.weather)) add(`${valueLabel}: unknown weather "${value.weather}".`);
+    }
+    if (option.type === "switch" && !(numbers.size === 2 && numbers.has(0) && numbers.has(1))) add(`${label}: a switch has the values 0 and 1.`);
+  });
 }
 
 export function validateCatalog(payload) {
@@ -168,6 +274,7 @@ export function validateCatalog(payload) {
   checkList("modes", "Mode");
   const weather = checkList("weather", "Weather");
   checkChallenges(payload, { stages, cars, weather }, add, text);
+  checkSettings(payload, { locations, tracks, stages, weather }, add, text);
   return problems;
 }
 

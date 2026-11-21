@@ -6965,5 +6965,1766 @@
       "silver": 411,
       "bronze": 411
     }
+  ],
+  "serviceZones": [
+    {
+      "id": "ServiceParkDefault",
+      "name": "Service Park",
+      "labels": {
+        "fr": "Parc d'assistance"
+      },
+      "minutes": 60
+    },
+    {
+      "id": "ServiceParkShort",
+      "name": "Service Park",
+      "labels": {
+        "fr": "Parc d'assistance"
+      },
+      "minutes": 30
+    },
+    {
+      "id": "ServiceParkLong",
+      "name": "Service Park",
+      "labels": {
+        "fr": "Parc d'assistance"
+      },
+      "minutes": 90
+    }
+  ],
+  "rallyCalendars": [
+    {
+      "id": "AlsaceWeekendShort",
+      "location": "alsace",
+      "name": "Rally Alsace - 1 day",
+      "labels": {
+        "fr": "Rallye d'Alsace - 1 jour"
+      },
+      "days": [
+        {
+          "weekDay": "sunday",
+          "stages": [
+            {
+              "stage": "alsaces2munstershort2forward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "alsaces2munsterfullreverse",
+              "startTime": "15:00"
+            },
+            {
+              "stage": "alsaces4savernefullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "18:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AlsaceWeekendMedium",
+      "location": "alsace",
+      "name": "Rally Alsace - 2 days",
+      "labels": {
+        "fr": "Rallye d'Alsace - 2 jours"
+      },
+      "days": [
+        {
+          "weekDay": "saturday",
+          "stages": [
+            {
+              "stage": "alsaces2munstershort2forward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "07:00"
+            },
+            {
+              "stage": "alsaces4saverneshort1forward",
+              "startTime": "15:00"
+            },
+            {
+              "stage": "alsaces2munsterfullreverse",
+              "startTime": "17:00"
+            },
+            {
+              "stage": "alsaces4savernefullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "19:00"
+            },
+            {
+              "stage": "alsaces2munstershort1forward",
+              "startTime": "22:00"
+            }
+          ]
+        },
+        {
+          "weekDay": "sunday",
+          "stages": [
+            {
+              "stage": "alsaces4savernefullreverse",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "alsaces4saverneshort1reverse",
+              "startTime": "10:00"
+            },
+            {
+              "stage": "alsaces2munsterfullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "15:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AlsaceWeekendLong",
+      "location": "alsace",
+      "name": "Rally Alsace - 3 days",
+      "labels": {
+        "fr": "Rallye d'Alsace - 3 jours"
+      },
+      "days": [
+        {
+          "weekDay": "friday",
+          "stages": [
+            {
+              "stage": "alsaces2munstershort2forward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "alsaces2munsterfullreverse",
+              "startTime": "15:00"
+            },
+            {
+              "stage": "alsaces4savernefullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "18:00"
+            }
+          ]
+        },
+        {
+          "weekDay": "saturday",
+          "stages": [
+            {
+              "stage": "alsaces2munstershort2forward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "alsaces2munsterfullreverse",
+              "startTime": "15:00"
+            },
+            {
+              "stage": "alsaces4savernefullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "18:00"
+            }
+          ]
+        },
+        {
+          "weekDay": "sunday",
+          "stages": [
+            {
+              "stage": "alsaces2munstershort2forward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "alsaces2munsterfullreverse",
+              "startTime": "15:00"
+            },
+            {
+              "stage": "alsaces4savernefullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "18:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WalesWeekendShort",
+      "location": "wales",
+      "name": "Rally Wales - 1 day",
+      "labels": {
+        "fr": "Wales Rally - 1 jour"
+      },
+      "days": [
+        {
+          "weekDay": "sunday",
+          "stages": [
+            {
+              "stage": "weless3hafrennorthfullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "weless4hafrensouthfullforward",
+              "startTime": "15:00"
+            },
+            {
+              "stage": "weless3hafrennorthcut2reverse",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "18:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WalesWeekendMedium",
+      "location": "wales",
+      "name": "Rally Wales - 2 days",
+      "labels": {
+        "fr": "Wales Rally - 2 jours"
+      },
+      "days": [
+        {
+          "weekDay": "saturday",
+          "stages": [
+            {
+              "stage": "weless3hafrennorthfullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "weless4hafrensouthfullforward",
+              "startTime": "15:00"
+            },
+            {
+              "stage": "weless3hafrennorthcut2reverse",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "18:00"
+            }
+          ]
+        },
+        {
+          "weekDay": "sunday",
+          "stages": [
+            {
+              "stage": "weless3hafrennorthfullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "weless4hafrensouthfullforward",
+              "startTime": "15:00"
+            },
+            {
+              "stage": "weless3hafrennorthcut2reverse",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "18:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WalesWeekendLong",
+      "location": "wales",
+      "name": "Rally Wales - 3 days",
+      "labels": {
+        "fr": "Wales Rally - 3 jours"
+      },
+      "days": [
+        {
+          "weekDay": "friday",
+          "stages": [
+            {
+              "stage": "weless3hafrennorthfullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "weless4hafrensouthfullforward",
+              "startTime": "15:00"
+            },
+            {
+              "stage": "weless3hafrennorthcut2reverse",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "18:00"
+            }
+          ]
+        },
+        {
+          "weekDay": "saturday",
+          "stages": [
+            {
+              "stage": "weless3hafrennorthfullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "weless4hafrensouthfullforward",
+              "startTime": "15:00"
+            },
+            {
+              "stage": "weless3hafrennorthcut2reverse",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "18:00"
+            }
+          ]
+        },
+        {
+          "weekDay": "sunday",
+          "stages": [
+            {
+              "stage": "weless3hafrennorthfullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "weless4hafrensouthfullforward",
+              "startTime": "15:00"
+            },
+            {
+              "stage": "weless3hafrennorthcut2reverse",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "18:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MontecarloWeekendShort",
+      "location": "montecarlo",
+      "name": "Rally Monte Carlo - 1 day",
+      "labels": {
+        "fr": "Monte-Carlo Rally - 1 jour"
+      },
+      "days": [
+        {
+          "weekDay": "sunday",
+          "stages": [
+            {
+              "stage": "montecarlos1bollenecut1forward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "montecarlos2sisteroncut1reverse",
+              "startTime": "15:00"
+            },
+            {
+              "stage": "montecarlos1bollenefullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "18:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MontecarloWeekendMedium",
+      "location": "montecarlo",
+      "name": "Rally Monte Carlo - 2 days",
+      "labels": {
+        "fr": "Monte-Carlo Rally - 2 jours"
+      },
+      "days": [
+        {
+          "weekDay": "saturday",
+          "stages": [
+            {
+              "stage": "montecarlos1bollenecut1forward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "montecarlos2sisteroncut1reverse",
+              "startTime": "15:00"
+            },
+            {
+              "stage": "montecarlos1bollenefullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "18:00"
+            }
+          ]
+        },
+        {
+          "weekDay": "sunday",
+          "stages": [
+            {
+              "stage": "montecarlos2sisteronfullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "montecarlos1bollenecut2reverse",
+              "startTime": "15:00"
+            },
+            {
+              "stage": "montecarlos2sisteroncut2reverse",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "18:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MontecarloWeekendLong",
+      "location": "montecarlo",
+      "name": "Rally Monte Carlo - 3 days",
+      "labels": {
+        "fr": "Monte-Carlo Rally - 3 jours"
+      },
+      "days": [
+        {
+          "weekDay": "friday",
+          "stages": [
+            {
+              "stage": "montecarlos1bollenecut1forward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "montecarlos2sisteroncut1reverse",
+              "startTime": "15:00"
+            },
+            {
+              "stage": "montecarlos1bollenefullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "18:00"
+            }
+          ]
+        },
+        {
+          "weekDay": "saturday",
+          "stages": [
+            {
+              "stage": "montecarlos2sisteronfullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "montecarlos1bollenecut2reverse",
+              "startTime": "15:00"
+            },
+            {
+              "stage": "montecarlos2sisteroncut2reverse",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "18:00"
+            }
+          ]
+        },
+        {
+          "weekDay": "sunday",
+          "stages": [
+            {
+              "stage": "montecarlos2sisteronfullreverse",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "montecarlos1bollenecut3reverse",
+              "startTime": "15:00"
+            },
+            {
+              "stage": "montecarlos1bollenefullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "18:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GreeceWeekendShort",
+      "location": "greece",
+      "name": "Rally Greece - 1 day",
+      "labels": {
+        "fr": "Rallye de Grèce - 1 jour"
+      },
+      "days": [
+        {
+          "weekDay": "sunday",
+          "stages": [
+            {
+              "stage": "greeces4loutrakifullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "greeces3elatiafullreverse",
+              "startTime": "15:00"
+            },
+            {
+              "stage": "greeces4loutrakicut2reverse",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "18:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GreeceWeekendMedium",
+      "location": "greece",
+      "name": "Rally Greece - 2 days",
+      "labels": {
+        "fr": "Rallye de Grèce - 2 jours"
+      },
+      "days": [
+        {
+          "weekDay": "saturday",
+          "stages": [
+            {
+              "stage": "greeces4loutrakifullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "greeces3elatiafullreverse",
+              "startTime": "15:00"
+            },
+            {
+              "stage": "greeces4loutrakicut2reverse",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "18:00"
+            }
+          ]
+        },
+        {
+          "weekDay": "sunday",
+          "stages": [
+            {
+              "stage": "greeces3elatiafullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "greeces4loutrakicut1reverse",
+              "startTime": "15:00"
+            },
+            {
+              "stage": "greeces3elatiacut2reverse",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "18:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GreeceWeekendLong",
+      "location": "greece",
+      "name": "Rally Greece - 3 days",
+      "labels": {
+        "fr": "Rallye de Grèce - 3 jours"
+      },
+      "days": [
+        {
+          "weekDay": "friday",
+          "stages": [
+            {
+              "stage": "greeces4loutrakifullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "greeces3elatiafullreverse",
+              "startTime": "15:00"
+            },
+            {
+              "stage": "greeces4loutrakicut2reverse",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "18:00"
+            }
+          ]
+        },
+        {
+          "weekDay": "saturday",
+          "stages": [
+            {
+              "stage": "greeces3elatiafullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "greeces4loutrakicut1reverse",
+              "startTime": "15:00"
+            },
+            {
+              "stage": "greeces3elatiacut2reverse",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "18:00"
+            }
+          ]
+        },
+        {
+          "weekDay": "sunday",
+          "stages": [
+            {
+              "stage": "greeces4loutrakifullreverse",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "greeces3elatiafullreverse",
+              "startTime": "15:00"
+            },
+            {
+              "stage": "greeces4loutrakicut2forward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "18:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SwedenWeekendShort",
+      "location": "sweden",
+      "name": "Rally Sweden - 1 day",
+      "labels": {
+        "fr": "Rallye de Suède - 1 jour"
+      },
+      "days": [
+        {
+          "weekDay": "sunday",
+          "stages": [
+            {
+              "stage": "swedens1vargasencut1reverse",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "swedens3fredriksbergcut1forward",
+              "startTime": "13:00"
+            },
+            {
+              "stage": "swedens1vargasenfullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "16:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SwedenWeekendMedium",
+      "location": "sweden",
+      "name": "Rally Sweden - 2 days",
+      "labels": {
+        "fr": "Rallye de Suède - 2 jours"
+      },
+      "days": [
+        {
+          "weekDay": "saturday",
+          "stages": [
+            {
+              "stage": "swedens1vargasencut1reverse",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "swedens3fredriksbergcut1forward",
+              "startTime": "13:00"
+            },
+            {
+              "stage": "swedens1vargasenfullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "16:00"
+            }
+          ]
+        },
+        {
+          "weekDay": "saturday",
+          "stages": [
+            {
+              "stage": "swedens3fredriksbergfullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "swedens3fredriksbergcut2reverse",
+              "startTime": "15:00"
+            },
+            {
+              "stage": "swedens1vargasencut3reverse",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "18:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SwedenWeekendLong",
+      "location": "sweden",
+      "name": "Rally Sweden - 3 days",
+      "labels": {
+        "fr": "Rallye de Suède - 3 jours"
+      },
+      "days": [
+        {
+          "weekDay": "friday",
+          "stages": [
+            {
+              "stage": "swedens1vargasencut1reverse",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "swedens3fredriksbergcut1forward",
+              "startTime": "13:00"
+            },
+            {
+              "stage": "swedens1vargasenfullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "16:00"
+            }
+          ]
+        },
+        {
+          "weekDay": "saturday",
+          "stages": [
+            {
+              "stage": "swedens3fredriksbergfullforward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "swedens3fredriksbergcut2reverse",
+              "startTime": "15:00"
+            },
+            {
+              "stage": "swedens1vargasencut3reverse",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "18:00"
+            }
+          ]
+        },
+        {
+          "weekDay": "sunday",
+          "stages": [
+            {
+              "stage": "swedens1vargasenfullreverse",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "08:00"
+            },
+            {
+              "stage": "swedens3fredriksbergfullreverse",
+              "startTime": "15:00"
+            },
+            {
+              "stage": "swedens1vargasencut3forward",
+              "serviceZone": "ServiceParkDefault",
+              "startTime": "18:00"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "rallyWeekend": {
+    "retirePenaltySeconds": 300,
+    "disqualifyPenaltySeconds": 600
+  },
+  "options": [
+    {
+      "id": "WeatherPreset",
+      "property": "WeatherOptions.Preset",
+      "name": "Starting Weather",
+      "labels": {
+        "fr": "Météo de départ"
+      },
+      "type": "choice",
+      "values": [
+        {
+          "value": 0,
+          "id": "WT_CLEAR",
+          "name": "Clear",
+          "labels": {
+            "fr": "Dégagé"
+          },
+          "weather": "clear"
+        },
+        {
+          "value": 1,
+          "id": "WT_LIGHT_CLOUDS",
+          "name": "Light Clouds",
+          "labels": {
+            "fr": "Peu nuageux"
+          },
+          "weather": "lightclouds"
+        },
+        {
+          "value": 2,
+          "id": "WT_HEAVY_CLOUDS",
+          "name": "Clouds",
+          "labels": {
+            "fr": "Nuages"
+          },
+          "weather": "heavyclouds"
+        },
+        {
+          "value": 3,
+          "id": "WT_LIGHT_FOG",
+          "name": "Light Fog",
+          "labels": {
+            "fr": "Brume légère"
+          },
+          "weather": "lightfog"
+        },
+        {
+          "value": 4,
+          "id": "WT_HEAVY_FOG",
+          "name": "Fog",
+          "labels": {
+            "fr": "Brume"
+          },
+          "weather": "heavyfog"
+        },
+        {
+          "value": 5,
+          "id": "WT_LIGHT_RAIN",
+          "name": "Light Rain",
+          "labels": {
+            "fr": "Pluie légère"
+          },
+          "weather": "lightrain"
+        },
+        {
+          "value": 6,
+          "id": "WT_HEAVY_RAIN",
+          "name": "Rain",
+          "labels": {
+            "fr": "Pluie"
+          },
+          "weather": "heavyrain"
+        },
+        {
+          "value": 7,
+          "id": "WT_STORM",
+          "name": "Storm",
+          "labels": {
+            "fr": "Tempête"
+          },
+          "weather": "storm"
+        },
+        {
+          "value": 8,
+          "id": "WT_LIGHT_SNOW",
+          "name": "Light Snow",
+          "labels": {
+            "fr": "Neige légère"
+          },
+          "weather": "lightsnow"
+        },
+        {
+          "value": 9,
+          "id": "WT_HEAVY_SNOW",
+          "name": "Snow",
+          "labels": {
+            "fr": "Neige"
+          },
+          "weather": "heavysnow"
+        },
+        {
+          "value": 10,
+          "id": "WT_BLIZZARD",
+          "name": "Snow Blizzard",
+          "labels": {
+            "fr": "Blizzard de neige"
+          },
+          "weather": "blizzard"
+        }
+      ]
+    },
+    {
+      "id": "WeatherStartingTime",
+      "property": "WeatherOptions.StartingTime",
+      "name": "Event Start Time",
+      "labels": {
+        "fr": "Heure de début de l'événement"
+      },
+      "type": "time"
+    },
+    {
+      "id": "WeatherTimeSpeed",
+      "property": "WeatherOptions.TimeSpeed",
+      "name": "Time Acceleration",
+      "labels": {
+        "fr": "Vitesse du temps"
+      },
+      "type": "choice",
+      "values": [
+        {
+          "value": 0,
+          "id": "WT_SPEEDFIX",
+          "name": "Fixed (0x)",
+          "labels": {
+            "fr": "Fixe (x0)"
+          }
+        },
+        {
+          "value": 1,
+          "id": "WT_SPEEDREALISTIC",
+          "name": "Realistic (1x)",
+          "labels": {
+            "fr": "Réaliste (x1)"
+          }
+        },
+        {
+          "value": 2,
+          "id": "WT_SPEEDACCELERATED",
+          "name": "Accelerated (2x)",
+          "labels": {
+            "fr": "Accéléré (x2)"
+          }
+        },
+        {
+          "value": 3,
+          "id": "WT_SPEEDFAST",
+          "name": "Fast (10x)",
+          "labels": {
+            "fr": "Rapide (x10)"
+          }
+        },
+        {
+          "value": 4,
+          "id": "WT_SPEEDVERYFAST",
+          "name": "Very Fast (25x)",
+          "labels": {
+            "fr": "Très rapide (x25)"
+          }
+        },
+        {
+          "value": 5,
+          "id": "WT_SPEEDUNREALISTIC",
+          "name": "Unrealistic (60x)",
+          "labels": {
+            "fr": "Irréaliste (x60)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "HardCore",
+      "property": "HardCoreOptions.bHardCore",
+      "name": "Hardcore Mode",
+      "labels": {
+        "fr": "Mode hardcore"
+      },
+      "type": "switch",
+      "values": [
+        {
+          "value": 0,
+          "id": "Off",
+          "name": "Off",
+          "labels": {
+            "fr": "Éteins"
+          }
+        },
+        {
+          "value": 1,
+          "id": "On",
+          "name": "On",
+          "labels": {
+            "fr": "Oui"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RunningOrderType",
+      "property": "RunningOrderOptions.RunningOrderType",
+      "name": "Running Order",
+      "labels": {
+        "fr": "Ordre de la course"
+      },
+      "type": "choice",
+      "values": [
+        {
+          "value": 0,
+          "id": "Random",
+          "name": "Random",
+          "labels": {
+            "fr": "Aléatoire"
+          }
+        },
+        {
+          "value": 1,
+          "id": "Custom",
+          "name": "Custom",
+          "labels": {
+            "fr": "Personnalisé"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RunningOrder",
+      "property": "RunningOrderOptions.RunningOrder",
+      "name": "Start Position",
+      "labels": {
+        "fr": "Position de départ"
+      },
+      "type": "number"
+    },
+    {
+      "id": "NumOfOpponents",
+      "property": "AIOptions.NumOfOpponents",
+      "name": "Number Of Opponents",
+      "labels": {
+        "fr": "Nombre de concurrents"
+      },
+      "type": "number"
+    },
+    {
+      "id": "Skill",
+      "property": "AIOptions.Skill",
+      "name": "Opponents Skill",
+      "labels": {
+        "fr": "Compétence des concurrents"
+      },
+      "type": "number",
+      "min": 0.5,
+      "max": 1.2
+    },
+    {
+      "id": "Consistency",
+      "property": "AIOptions.Consistency",
+      "name": "Opponents Consistency",
+      "labels": {
+        "fr": "Régularité des concurrents"
+      },
+      "type": "choice",
+      "values": [
+        {
+          "value": 0,
+          "id": "Default",
+          "name": "Realistic",
+          "labels": {
+            "fr": "Réaliste"
+          }
+        },
+        {
+          "value": 1,
+          "id": "VeryLow",
+          "name": "Very Low",
+          "labels": {
+            "fr": "Très faible"
+          }
+        },
+        {
+          "value": 2,
+          "id": "Low",
+          "name": "Low",
+          "labels": {
+            "fr": "Bas"
+          }
+        },
+        {
+          "value": 3,
+          "id": "High",
+          "name": "High",
+          "labels": {
+            "fr": "Élevé"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Spread",
+      "property": "AIOptions.Spread",
+      "name": "Opponents Skill Spread",
+      "labels": {
+        "fr": "Écart de compétence des pilotes"
+      },
+      "type": "choice",
+      "values": [
+        {
+          "value": 0,
+          "id": "Default",
+          "name": "Realistic",
+          "labels": {
+            "fr": "Réaliste"
+          }
+        },
+        {
+          "value": 1,
+          "id": "Tight",
+          "name": "Competitive",
+          "labels": {
+            "fr": "Compétitif"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RaceCraft",
+      "property": "AIOptions.RaceCraft",
+      "name": "Opponents Racecraft",
+      "labels": {
+        "fr": "Pilotage des concurrents"
+      },
+      "type": "number",
+      "min": 0.1
+    },
+    {
+      "id": "Type",
+      "property": "AIOptions.CarClassSelection.Type",
+      "name": "Opponents Vehicles",
+      "labels": {
+        "fr": "Véhicules des concurrents"
+      },
+      "type": "choice",
+      "values": [
+        {
+          "value": 0,
+          "id": "Automatic",
+          "name": "Automatic",
+          "labels": {
+            "fr": "Automatique"
+          }
+        },
+        {
+          "value": 1,
+          "id": "SameClass",
+          "name": "Same Class",
+          "labels": {
+            "fr": "Même classe"
+          }
+        },
+        {
+          "value": 2,
+          "id": "Identical",
+          "name": "Same Car",
+          "labels": {
+            "fr": "Même voiture"
+          }
+        },
+        {
+          "value": 3,
+          "id": "Custom",
+          "name": "Custom",
+          "labels": {
+            "fr": "Personnalisé"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ManualRespawn",
+      "property": "RaceOptions.Respawn.ManualRespawn",
+      "name": "Manual Respawn",
+      "labels": {
+        "fr": "Réapparition manuelle"
+      },
+      "type": "choice",
+      "values": [
+        {
+          "value": 0,
+          "id": "Off",
+          "name": "Off",
+          "labels": {
+            "fr": "Éteins"
+          }
+        },
+        {
+          "value": 1,
+          "id": "Full",
+          "name": "On",
+          "labels": {
+            "fr": "Oui"
+          }
+        },
+        {
+          "value": 2,
+          "id": "Realistic",
+          "name": "Realistic",
+          "labels": {
+            "fr": "Réaliste"
+          }
+        }
+      ]
+    },
+    {
+      "id": "GraphicalDamages",
+      "property": "RaceOptions.CarDamage.bGraphicalDamages",
+      "name": "Graphical Damage",
+      "labels": {
+        "fr": "Dégâts visuels"
+      },
+      "type": "switch",
+      "values": [
+        {
+          "value": 0,
+          "id": "Off",
+          "name": "Off",
+          "labels": {
+            "fr": "Éteins"
+          }
+        },
+        {
+          "value": 1,
+          "id": "On",
+          "name": "On",
+          "labels": {
+            "fr": "Oui"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CarDamages",
+      "property": "RaceOptions.CarDamage.bDamagesEnabled",
+      "name": "Car Damage",
+      "labels": {
+        "fr": "Dégâts de la voiture"
+      },
+      "type": "switch",
+      "values": [
+        {
+          "value": 0,
+          "id": "Off",
+          "name": "Off",
+          "labels": {
+            "fr": "Éteins"
+          }
+        },
+        {
+          "value": 1,
+          "id": "On",
+          "name": "On",
+          "labels": {
+            "fr": "Oui"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CarWear",
+      "property": "RaceOptions.CarDamage.Wear",
+      "name": "Wear intensity",
+      "labels": {
+        "fr": "Intensité de l'usure"
+      },
+      "type": "choice",
+      "values": [
+        {
+          "value": 0,
+          "id": "Off",
+          "name": "Off",
+          "labels": {
+            "fr": "Éteins"
+          }
+        },
+        {
+          "value": 1,
+          "id": "Light",
+          "name": "Light",
+          "labels": {
+            "fr": "Léger"
+          }
+        },
+        {
+          "value": 2,
+          "id": "Severe",
+          "name": "Severe",
+          "labels": {
+            "fr": "Violent"
+          }
+        },
+        {
+          "value": 3,
+          "id": "Realistic",
+          "name": "Realistic",
+          "labels": {
+            "fr": "Réaliste"
+          }
+        }
+      ]
+    },
+    {
+      "id": "MechanicalFailures",
+      "property": "RaceOptions.CarDamage.MechanicalFailures",
+      "name": "Mechanical Failures Probability",
+      "labels": {
+        "fr": "Probabilité de pannes mécaniques"
+      },
+      "type": "choice",
+      "values": [
+        {
+          "value": 0,
+          "id": "Off",
+          "name": "Off",
+          "labels": {
+            "fr": "Éteins"
+          }
+        },
+        {
+          "value": 1,
+          "id": "Light",
+          "name": "Light",
+          "labels": {
+            "fr": "Léger"
+          }
+        },
+        {
+          "value": 2,
+          "id": "Severe",
+          "name": "Severe",
+          "labels": {
+            "fr": "Violent"
+          }
+        },
+        {
+          "value": 3,
+          "id": "Realistic",
+          "name": "Realistic",
+          "labels": {
+            "fr": "Réaliste"
+          }
+        }
+      ]
+    },
+    {
+      "id": "FreeDrive",
+      "property": "FreePracticeRaceOptions.bFreeDrive",
+      "name": "Free Drive",
+      "labels": {
+        "fr": "Conduite libre"
+      },
+      "type": "switch",
+      "values": [
+        {
+          "value": 0,
+          "id": "Off",
+          "name": "Off",
+          "labels": {
+            "fr": "Éteins"
+          }
+        },
+        {
+          "value": 1,
+          "id": "On",
+          "name": "On",
+          "labels": {
+            "fr": "Oui"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CarDamageCollisions",
+      "property": "RaceOptions.CarDamage.Collisions",
+      "name": "Damage intensity",
+      "labels": {
+        "fr": "Intensité des dégâts"
+      },
+      "type": "choice",
+      "values": [
+        {
+          "value": 0,
+          "id": "Off",
+          "name": "Off",
+          "labels": {
+            "fr": "Éteins"
+          }
+        },
+        {
+          "value": 1,
+          "id": "Light",
+          "name": "Light",
+          "labels": {
+            "fr": "Léger"
+          }
+        },
+        {
+          "value": 2,
+          "id": "Severe",
+          "name": "Severe",
+          "labels": {
+            "fr": "Violent"
+          }
+        },
+        {
+          "value": 3,
+          "id": "Realistic",
+          "name": "Realistic",
+          "labels": {
+            "fr": "Réaliste"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RacePenalty",
+      "property": "RacePenaltyOptions.RacePenalty",
+      "name": "Penalty",
+      "labels": {
+        "fr": "Pénalité"
+      },
+      "type": "choice",
+      "values": [
+        {
+          "value": 0,
+          "id": "Off",
+          "name": "Off",
+          "labels": {
+            "fr": "Éteins"
+          }
+        },
+        {
+          "value": 1,
+          "id": "Light",
+          "name": "Light",
+          "labels": {
+            "fr": "Léger"
+          }
+        },
+        {
+          "value": 2,
+          "id": "Realistic",
+          "name": "Realistic",
+          "labels": {
+            "fr": "Réaliste"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TargetWeather",
+      "property": "WeatherOptions.TargetPreset",
+      "name": "Weather Forecast",
+      "labels": {
+        "fr": "Prévision météo"
+      },
+      "type": "choice",
+      "values": [
+        {
+          "value": 0,
+          "id": "WT_CLEAR",
+          "name": "Clear",
+          "labels": {
+            "fr": "Dégagé"
+          },
+          "weather": "clear"
+        },
+        {
+          "value": 1,
+          "id": "WT_LIGHT_CLOUDS",
+          "name": "Light Clouds",
+          "labels": {
+            "fr": "Peu nuageux"
+          },
+          "weather": "lightclouds"
+        },
+        {
+          "value": 2,
+          "id": "WT_HEAVY_CLOUDS",
+          "name": "Clouds",
+          "labels": {
+            "fr": "Nuages"
+          },
+          "weather": "heavyclouds"
+        },
+        {
+          "value": 3,
+          "id": "WT_LIGHT_FOG",
+          "name": "Light Fog",
+          "labels": {
+            "fr": "Brume légère"
+          },
+          "weather": "lightfog"
+        },
+        {
+          "value": 4,
+          "id": "WT_HEAVY_FOG",
+          "name": "Fog",
+          "labels": {
+            "fr": "Brume"
+          },
+          "weather": "heavyfog"
+        },
+        {
+          "value": 5,
+          "id": "WT_LIGHT_RAIN",
+          "name": "Light Rain",
+          "labels": {
+            "fr": "Pluie légère"
+          },
+          "weather": "lightrain"
+        },
+        {
+          "value": 6,
+          "id": "WT_HEAVY_RAIN",
+          "name": "Rain",
+          "labels": {
+            "fr": "Pluie"
+          },
+          "weather": "heavyrain"
+        },
+        {
+          "value": 7,
+          "id": "WT_STORM",
+          "name": "Storm",
+          "labels": {
+            "fr": "Tempête"
+          },
+          "weather": "storm"
+        },
+        {
+          "value": 8,
+          "id": "WT_LIGHT_SNOW",
+          "name": "Light Snow",
+          "labels": {
+            "fr": "Neige légère"
+          },
+          "weather": "lightsnow"
+        },
+        {
+          "value": 9,
+          "id": "WT_HEAVY_SNOW",
+          "name": "Snow",
+          "labels": {
+            "fr": "Neige"
+          },
+          "weather": "heavysnow"
+        },
+        {
+          "value": 10,
+          "id": "WT_BLIZZARD",
+          "name": "Snow Blizzard",
+          "labels": {
+            "fr": "Blizzard de neige"
+          },
+          "weather": "blizzard"
+        }
+      ]
+    },
+    {
+      "id": "TargetWeatherProbability",
+      "property": "WeatherOptions.TargetWeatherProbability",
+      "name": "Weather Forecast Probability",
+      "labels": {
+        "fr": "Probabilité des prévisions météo"
+      },
+      "type": "choice",
+      "values": [
+        {
+          "value": 0,
+          "id": "Low",
+          "name": "Low",
+          "labels": {
+            "fr": "Bas"
+          }
+        },
+        {
+          "value": 1,
+          "id": "Medium",
+          "name": "Realistic",
+          "labels": {
+            "fr": "Réaliste"
+          }
+        },
+        {
+          "value": 2,
+          "id": "High",
+          "name": "High",
+          "labels": {
+            "fr": "Élevé"
+          }
+        },
+        {
+          "value": 3,
+          "id": "Maximum",
+          "name": "Very High",
+          "labels": {
+            "fr": "Très élevé"
+          }
+        }
+      ]
+    },
+    {
+      "id": "StartingWetness",
+      "property": "WeatherOptions.StartingWetness",
+      "name": "Starting Road Wetness",
+      "labels": {
+        "fr": "Humidité de la route de départ"
+      },
+      "type": "number"
+    },
+    {
+      "id": "DynamicWeather",
+      "property": "WeatherOptions.bDynamicWeather",
+      "name": "Dynamic Weather",
+      "labels": {
+        "fr": "Météo dynamique"
+      },
+      "type": "switch",
+      "values": [
+        {
+          "value": 0,
+          "id": "Off",
+          "name": "Off",
+          "labels": {
+            "fr": "Éteins"
+          }
+        },
+        {
+          "value": 1,
+          "id": "On",
+          "name": "On",
+          "labels": {
+            "fr": "Oui"
+          }
+        }
+      ]
+    },
+    {
+      "id": "WeatherPersistency",
+      "property": "WeatherOptions.WeatherPersistency",
+      "name": "Weather Persistence",
+      "labels": {
+        "fr": "Persistance de la météo"
+      },
+      "type": "choice",
+      "values": [
+        {
+          "value": 0,
+          "id": "Zero",
+          "name": "Off",
+          "labels": {
+            "fr": "Éteins"
+          }
+        },
+        {
+          "value": 1,
+          "id": "Decreased",
+          "name": "Decreased",
+          "labels": {
+            "fr": "Diminué"
+          }
+        },
+        {
+          "value": 2,
+          "id": "Standard",
+          "name": "Realistic",
+          "labels": {
+            "fr": "Réaliste"
+          }
+        },
+        {
+          "value": 3,
+          "id": "Increased",
+          "name": "Increased",
+          "labels": {
+            "fr": "Augmenté"
+          }
+        }
+      ]
+    },
+    {
+      "id": "StartingGrip",
+      "property": "WeatherOptions.StartingGripLevel",
+      "name": "Starting Grip Level",
+      "labels": {
+        "fr": "Niveau d'adhérence initiale"
+      },
+      "type": "choice",
+      "values": [
+        {
+          "value": 0,
+          "id": "Dirty",
+          "name": "Dirty",
+          "labels": {
+            "fr": "Sale"
+          }
+        },
+        {
+          "value": 1,
+          "id": "Slow",
+          "name": "Slow",
+          "labels": {
+            "fr": "Lent"
+          }
+        },
+        {
+          "value": 2,
+          "id": "Green",
+          "name": "Green",
+          "labels": {
+            "fr": "Vert"
+          }
+        },
+        {
+          "value": 3,
+          "id": "Fast",
+          "name": "Fast",
+          "labels": {
+            "fr": "Rapide"
+          }
+        },
+        {
+          "value": 4,
+          "id": "Optimal",
+          "name": "Optimal"
+        }
+      ]
+    },
+    {
+      "id": "StartingSnow",
+      "property": "WeatherOptions.StartingAccumulatedSnow",
+      "name": "Starting Snow Level",
+      "labels": {
+        "fr": "Enneigement de départ"
+      },
+      "type": "number"
+    },
+    {
+      "id": "LobbyMaxPlayers",
+      "property": "LobbyOptions.MaxPlayers",
+      "name": "Max Players",
+      "labels": {
+        "fr": "Nombre max. de joueurs"
+      },
+      "type": "number",
+      "min": 2,
+      "max": 16
+    },
+    {
+      "id": "LobbyCarSelectionOption",
+      "property": "LobbyOptions.CarSelectionOption",
+      "name": "Cars Available",
+      "labels": {
+        "fr": "Voitures disponibles"
+      },
+      "type": "choice",
+      "values": [
+        {
+          "value": 0,
+          "id": "Any",
+          "name": "Any Car",
+          "labels": {
+            "fr": "Toute voiture"
+          }
+        },
+        {
+          "value": 1,
+          "id": "SameClass",
+          "name": "Same Class",
+          "labels": {
+            "fr": "Même classe"
+          }
+        },
+        {
+          "value": 2,
+          "id": "SameCar",
+          "name": "Same Car",
+          "labels": {
+            "fr": "Même voiture"
+          }
+        }
+      ]
+    }
   ]
 }
