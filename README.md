@@ -1,7 +1,8 @@
 # Assetto Corsa Rally – Catalog
 
 Community data about **Assetto Corsa Rally**: locations, tracks and stages, cars with their classes and groups,
-surfaces, weather, race modes and nationalities, with French and English labels.
+surfaces, weather, race modes, nationalities, service parks, Rally Weekend calendars and race settings, with French and English
+labels.
 
 Tools can use it to recognise and name the stages, cars and nationalities they deal with.
 
@@ -27,6 +28,10 @@ and `schemaVersion` changes when the structure of the file does.
 | `countries` | `id` (ISO code, `gb-wls` for Wales, `other` for Other), `name`, `labels`, `flag`, `aliases` |
 | `challengeGroups` | `id`, `kind` (`sites`, `voitures`, `rallye`), `name`, `shortName`, `labels`, `shortLabels` |
 | `challenges` | `id`, `group`, `type` (`time` or `position`), `name`, `labels`, `stage`, `car`, `weather`, `startTime`, `gold`, `silver`, `bronze` |
+| `serviceZones` | `id`, `name`, `labels`, `minutes` |
+| `rallyCalendars` | `id`, `location`, `name`, `labels`, `days` (each: `weekDay`, `stages`; each stage: `stage`, `serviceZone`, `startTime`) |
+| `rallyWeekend` | an object, not a list: `retirePenaltySeconds`, `disqualifyPenaltySeconds` |
+| `options` | `id`, `property`, `name`, `labels`, `type` (`choice`, `switch`, `number`, `time`), `values` (each: `value`, `id`, `name`, `labels`, `weather`), `min`, `max`, `step` |
 
 An item refers to another by its id: a stage's `track` is the id of an item of `tracks`.
 `labels`, `shortName`, `flag` and `aliases` are only written when needed, and any item may have `aliases`.
@@ -35,6 +40,23 @@ The game's challenges (medals) are the two lists `challengeGroups` and `challeng
 game's own (`Saverne_PART1_F`: letters, digits and underscores, case kept), not lowercase names. `name` is the French text of the game and
 `labels.en` the English one; `stage`, `car` and `weather` are ids of those lists. A `time` challenge has `gold`, `silver` and `bronze`
 in whole, increasing seconds; a `position` challenge (against the AI) has none: gold is 1st, silver 5th or better, bronze 15th or better.
+
+The game's settings are the lists `serviceZones`, `rallyCalendars` and `options`, and the object `rallyWeekend`, each optional (`rallyCalendars` needs
+`serviceZones`). Their ids are the game's own, case kept, as for the challenges: `ServiceParkShort`, `SwedenWeekendLong`, `RacePenalty`. As in the rest of the catalog, `name` is the English text of the game and `labels.fr` the French one.
+
+- A service zone is a service park a Rally Weekend can hold; `minutes` is the time it gives to work on the car.
+- A Rally Weekend calendar is one the game offers, in one `location`, with its `days` in order. A day has a `weekDay` (`monday`
+  to `sunday`) and its `stages` in running order: `stage` is an id of `stages`, in that location; `startTime` is the stage's
+  start time, `"HH:MM"`; `serviceZone`, the id of a service zone, is only there when a service park comes before the stage.
+  Every day starts with one.
+- `rallyWeekend` holds the time penalties of a Rally Weekend's classification. A crew with no time on a stage (retired or
+  missing) gets the time of the slowest crew that finished it, without that crew's penalties, plus `retirePenaltySeconds`;
+  a disqualified crew gets `disqualifyPenaltySeconds` instead.
+- An option is a setting of a race event, as the game's menus show it. `property` is where it sits among the event's settings
+  (`AIOptions.Skill`, `WeatherOptions.TargetPreset`). A `choice` lists its `values`: `value` is the number the game stores
+  (`RacePenalty`: 0 Off, 1 Light, 2 Realistic), `id` the game's name for it, and a weather value names its item of `weather`.
+  A `switch` has the values 0 (off) and 1 (on). A `number` gives `min`, `max` and `step` when the menu has them; a `time` is a
+  time of day.
 
 ### Ids and aliases
 
@@ -90,6 +112,12 @@ You can run it yourself: `node scripts/validate.mjs`.
 - a country's `flag`, when written, is `false`
 - every track has a stage, and every stage a positive `lengthKm` when written (leave it out while the length is unknown); a `shortName` differs from `name`
 - every car has a `manufacturer` and a `drivetrain`
+- each service zone has a positive whole number of `minutes`
+- each Rally Weekend calendar has a known `location` and at least one day, each day a `weekDay` and at least one stage, the
+  first one after a service park; every stage is in the calendar's location, every `serviceZone` exists, and the start times of
+  a day never go back
+- each option has a dotted `property` and a known `type`; a `choice` or a `switch` has at least two `values`, each with its own
+  whole `value` and `id`, a `switch` exactly 0 and 1, and a value's `weather` exists; only a `number` has `min`, `max` and `step`
 
 ## License
 
@@ -108,6 +136,14 @@ Un id est l'identifiant de l'élément (tel qu'écrit par exemple dans les sauve
 
 Les défis du jeu (médailles) sont dans `challengeGroups` et `challenges` : identifiants du jeu (`Saverne_PART1_F`, casse conservée), nom français
 dans `name` et anglais dans `labels.en`, seuils `gold`, `silver`, `bronze` en secondes pour un défi chronométré (`time`), aucun pour un défi contre l'IA (`position`).
+
+Les réglages du jeu sont dans `serviceZones` (parcs d'assistance, avec leur durée en `minutes`), `rallyCalendars` (calendriers
+du Rallye Weekend : un lieu, puis les jours, `weekDay`, et les spéciales dans l'ordre avec `startTime` et, quand un parc
+d'assistance la précède, `serviceZone`), `rallyWeekend` (pénalités du classement du Rallye Weekend : un équipage sans temps sur une
+spéciale, abandon ou absence, prend le temps du plus lent des arrivés, sans ses pénalités, plus `retirePenaltySeconds` ;
+un équipage disqualifié, plus `disqualifyPenaltySeconds`) et `options` (réglages d'une
+épreuve tels que les menus les montrent : `property`, `type`, et pour un choix ses `values`, avec le nombre que le jeu enregistre).
+Identifiants du jeu, casse conservée, nom anglais dans `name` et français dans `labels.fr`, comme le reste du catalogue.
 
 Pour contribuer : modifie `data.json` et ouvre une pull request. Un contrôle automatique (**Validate**) vérifie les règles
 sur chaque pull request. Le mainteneur relit et fusionne à la main.
